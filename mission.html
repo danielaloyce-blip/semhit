@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What We Do — SEMHIT Programmes & Impact</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ===================== RESET & VARIABLES ===================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --midnight: #07101F;
+      --navy: #0D1E35;
+      --navy-mid: #162840;
+      --gold: #C9982A;
+      --gold-light: #E3B84A;
+      --gold-pale: #F5E6C0;
+      --cream: #FAF6EE;
+      --white: #FFFFFF;
+      --text-dark: #0D1E35;
+      --text-mid: #3D5068;
+      --text-muted: #7A90A8;
+      --border: rgba(201,152,42,0.2);
+      --border-subtle: rgba(13,30,53,0.08);
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ===================== BUTTONS ===================== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem; font-weight: 600;
+      letter-spacing: 0.04em; text-decoration: none;
+      border: none; cursor: pointer;
+      border-radius: var(--radius); transition: var(--transition);
+    }
+    .btn-gold { background: var(--gold); color: var(--midnight); }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,152,42,0.4); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+    .btn-outline:hover { background: var(--gold); color: var(--midnight); }
+
+    /* ===================== ANIMATIONS ===================== */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ===================== NAV ===================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; padding: 1.1rem 0;
+      transition: var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(7,16,31,0.96);
+      backdrop-filter: blur(12px);
+      padding: 0.75rem 0;
+      box-shadow: 0 1px 0 rgba(201,152,42,0.2);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+
+    .nav-logo-img {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .nav-logo-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .nav-logo-img .logo-placeholder {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--gold);
+    }
+    .nav-logo-img:has(img) .logo-placeholder { display: none; }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.04em;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 1px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.84rem; font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: var(--transition); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--midnight); z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); text-decoration: none; }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: var(--white); font-size: 2rem; cursor: pointer; }
+
+    /* ===================== PAGE HEADER ===================== */
+    .page-header {
+      background: var(--midnight);
+      padding: 11rem 0 5rem;
+      position: relative; overflow: hidden;
+    }
+    .page-header-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(201,152,42,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(22,40,64,0.8) 0%, transparent 70%);
+    }
+    .page-header-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,152,42,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,152,42,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .page-header-content { position: relative; z-index: 2; }
+
+    .breadcrumb {
+      display: flex; gap: 0.5rem; align-items: center;
+      font-size: 0.78rem; color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-sep { color: rgba(255,255,255,0.2); }
+
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .page-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+    .page-eyebrow-text {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+    }
+
+    .page-title {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.08; margin-bottom: 1.25rem;
+    }
+    .page-title em { font-style: italic; color: var(--gold-light); }
+
+    .page-subtitle {
+      font-size: 1.05rem; font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 560px; line-height: 1.75;
+    }
+
+    .header-stats {
+      display: flex; gap: 3rem;
+      margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+    .hstat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .hstat-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; letter-spacing: 0.04em; }
+
+    /* ===================== SECTION COMMON ===================== */
+    section { padding: 6rem 0; }
+    .section-label {
+      display: block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title { font-size: clamp(1.9rem, 3vw, 2.6rem); color: var(--text-dark); line-height: 1.2; }
+    .section-title.light { color: var(--white); }
+    .gold-divider { width: 48px; height: 3px; background: var(--gold); margin: 1.2rem 0; }
+
+    /* ===================== GOALS ===================== */
+    #goals { background: var(--white); }
+
+    .goals-intro {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; margin-bottom: 4rem;
+    }
+    .goals-intro-text p {
+      font-size: 0.97rem; color: var(--text-mid);
+      line-height: 1.85; margin-top: 1rem;
+    }
+    .goals-intro-quote {
+      background: var(--navy);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .goals-intro-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; font-weight: 900;
+      color: var(--gold); opacity: 0.2;
+      position: absolute; top: -1rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .goals-intro-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-style: italic;
+      color: var(--white); line-height: 1.65;
+      position: relative; z-index: 1;
+    }
+    .goals-intro-quote cite {
+      display: block; font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-style: normal;
+      color: var(--gold); margin-top: 1rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .goals-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .goal-card {
+      background: var(--cream);
+      padding: 2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      position: relative; overflow: hidden;
+      transition: var(--transition);
+    }
+    .goal-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .goal-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(13,30,53,0.08); }
+    .goal-card:hover::after { transform: scaleX(1); }
+
+    .goal-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; font-weight: 900;
+      color: rgba(201,152,42,0.08);
+      position: absolute; top: 0.5rem; right: 1rem;
+      line-height: 1;
+    }
+    .goal-icon {
+      width: 48px; height: 48px;
+      background: var(--gold-pale);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+    .goal-card h4 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 0.75rem;
+    }
+    .goal-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ===================== PROGRAMMES ===================== */
+    #programmes { background: var(--midnight); position: relative; overflow: hidden; }
+    #programmes::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .programmes-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      background: rgba(201,152,42,0.08);
+      border: 1px solid rgba(201,152,42,0.08);
+      margin-top: 3rem;
+    }
+
+    .programme-card {
+      background: var(--midnight);
+      overflow: hidden;
+      position: relative;
+      transition: var(--transition);
+    }
+    .programme-card:hover { background: rgba(22,40,64,0.95); }
+
+    .programme-image-wrap {
+      height: 220px; position: relative; overflow: hidden;
+    }
+    .programme-img-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.6s ease;
+    }
+    .programme-card:hover .programme-img-bg { transform: scale(1.04); }
+
+    .pc-1 { background: linear-gradient(145deg, #0f2a45 0%, #07101F 100%); }
+    .pc-2 { background: linear-gradient(145deg, #1a3a2c 0%, #0a2018 100%); }
+    .pc-3 { background: linear-gradient(145deg, #3a2010 0%, #201008 100%); }
+    .pc-4 { background: linear-gradient(145deg, #2a1040 0%, #180828 100%); }
+
+    .programme-img-icon {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem; opacity: 0.15; line-height: 1;
+      transition: opacity 0.3s;
+    }
+    .programme-card:hover .programme-img-icon { opacity: 0.22; }
+
+    .programme-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--midnight) 0%, transparent 60%);
+    }
+
+    .programme-tag-wrap {
+      position: absolute; top: 1.2rem; left: 1.2rem;
+    }
+    .programme-tag {
+      display: inline-block;
+      font-size: 0.64rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--midnight);
+      background: var(--gold);
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .programme-content { padding: 2rem; }
+    .programme-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem; font-weight: 700;
+      color: rgba(201,152,42,0.3);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .programme-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--white);
+      margin-bottom: 0.75rem; line-height: 1.3;
+    }
+    .programme-desc {
+      font-size: 0.87rem; color: rgba(255,255,255,0.5);
+      line-height: 1.8; margin-bottom: 1.5rem;
+    }
+
+    .programme-stats {
+      display: flex; gap: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    
+    .pstat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .pstat-label {
+      font-size: 0.7rem; color: rgba(255,255,255,0.3);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-top: 0.25rem;
+    }
+
+    /* ===================== PROCESS / HOW IT WORKS ===================== */
+    #process { background: var(--cream); }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; margin-top: 3.5rem;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2rem; left: 12.5%; right: 12.5%;
+      height: 1px; background: var(--border);
+      z-index: 0;
+    }
+
+    .process-step {
+      text-align: center; padding: 0 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .step-dot {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--gold);
+      position: relative; z-index: 1;
+      transition: var(--transition);
+    }
+    .process-step:hover .step-dot {
+      background: var(--gold); color: var(--midnight);
+    }
+    .step-icon { font-size: 1.2rem; margin-bottom: 1rem; display: block; }
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 0.5rem;
+    }
+    .step-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ===================== IMPACT NUMBERS ===================== */
+    #impact {
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    #impact::before, #impact::after {
+      content: '';
+      position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    #impact::before { top: 0; }
+    #impact::after { bottom: 0; }
+
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: rgba(201,152,42,0.06);
+      border: 1px solid rgba(201,152,42,0.1);
+      margin-top: 3rem;
+    }
+    .impact-cell {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(201,152,42,0.1);
+      transition: var(--transition);
+    }
+    .impact-cell:last-child { border-right: none; }
+    .impact-cell:hover { background: rgba(201,152,42,0.05); }
+
+    .impact-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900;
+      color: var(--gold); line-height: 1;
+    }
+    .impact-label {
+      font-size: 0.78rem; color: rgba(255,255,255,0.45);
+      margin-top: 0.5rem; line-height: 1.5; letter-spacing: 0.04em;
+    }
+
+    /* ===================== CTA STRIP ===================== */
+    .cta-strip {
+      background: var(--midnight);
+      padding: 4rem 0;
+      position: relative; overflow: hidden;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .cta-strip-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .cta-strip-text h3 { font-size: 1.8rem; color: var(--white); margin-bottom: 0.5rem; }
+    .cta-strip-text p { font-size: 0.92rem; color: rgba(255,255,255,0.5); }
+    .cta-strip-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ===================== FOOTER ===================== */
+    footer { background: var(--midnight); padding: 4rem 0 2rem; }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand p { font-size: 0.84rem; color: rgba(255,255,255,0.35); line-height: 1.75; margin-top: 1rem; max-width: 260px; }
+    .social-links { display: flex; gap: 0.6rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem;
+      border-radius: var(--radius); transition: var(--transition);
+    }
+    .social-link:hover { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+    .footer-col h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.7rem; }
+    .footer-col a { font-size: 0.84rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; font-size: 0.78rem; color: rgba(255,255,255,0.25);
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.35); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-cell:nth-child(2) { border-right: none; }
+      .impact-cell:nth-child(3) { border-top: 1px solid rgba(201,152,42,0.1); }
+      .impact-cell:nth-child(4) { border-top: 1px solid rgba(201,152,42,0.1); }
+      .process-steps { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .process-steps::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .goals-grid { grid-template-columns: repeat(2, 1fr); }
+      .programmes-grid { grid-template-columns: 1fr; }
+      .goals-intro { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 4rem 0; }
+      .goals-grid { grid-template-columns: 1fr; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .cta-strip-inner { flex-direction: column; text-align: center; }
+      .header-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header id="navbar">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a href="index.html" class="nav-logo" aria-label="SEMHIT Home">
+        <div class="nav-logo-img">
+          <img src="images/NGO logo.png" alt="SEMHIT Logo" />
+          <span class="logo-placeholder">S</span>
+        </div>
+        <div class="nav-logo-text">SEMHIT<span>Tanzania</span></div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="mission.html" class="active">What We Do</a></li>
+        <li><a href="gallery.html">Research</a></li>
+        <li><a href="contacts.html">Contact</a></li>
+        <li><a href="donate.html" class="btn btn-gold" style="padding:0.6rem 1.4rem;font-size:0.82rem;">❤ Donate</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="about.html" onclick="closeMenu()">About</a>
+  <a href="mission.html" onclick="closeMenu()">What We Do</a>
+  <a href="research.html" onclick="closeMenu()">Research</a>
+  <a href="contacts.html" onclick="closeMenu()">Contact</a>
+  <a href="donate.html" onclick="closeMenu()" class="btn btn-gold">❤ Donate</a>
+</div>
+
+<!-- ===================== PAGE HEADER ===================== -->
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-grid"></div>
+  <div class="container page-header-content">
+
+    <div class="breadcrumb fade-in">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>What We Do</span>
+    </div>
+
+    <div class="page-eyebrow fade-in fade-in-delay-1">
+      <div class="page-eyebrow-line"></div>
+      <span class="page-eyebrow-text">Our Programmes & Impact</span>
+    </div>
+
+    <h1 class="page-title fade-in fade-in-delay-2">
+      How We <em>Create</em><br/>Change
+    </h1>
+
+    <p class="page-subtitle fade-in fade-in-delay-3">
+      Four evidence-based programmes — running across 18 regions — that directly improve the 
+      mental health and dignity of Tanzania's elderly population.
+    </p>
+
+    <div class="header-stats fade-in fade-in-delay-4">
+      <div>
+        <div class="hstat-num">4</div>
+        <div class="hstat-label">Core Programmes</div>
+      </div>
+      <div>
+        <div class="hstat-num">12,000+</div>
+        <div class="hstat-label">Elders Supported</div>
+      </div>
+      <div>
+        <div class="hstat-num">240+</div>
+        <div class="hstat-label">CHWs Trained</div>
+      </div>
+      <div>
+        <div class="hstat-num">18</div>
+        <div class="hstat-label">Regions Covered</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== GOALS ===================== -->
+<section id="goals">
+  <div class="container">
+
+    <div class="goals-intro">
+      <div class="goals-intro-text fade-in">
+        <span class="section-label">What Drives Us</span>
+        <h2 class="section-title">Six Goals.<br/>One Purpose.</h2>
+        <div class="gold-divider"></div>
+        <p>
+          Everything SEMHIT does flows from a single belief: that every elderly person in Tanzania 
+          deserves access to mental healthcare, community connection, and a life lived with dignity. 
+          These six goals guide every programme we run and every policy we advocate for.
+        </p>
+      </div>
+      <div class="goals-intro-quote fade-in fade-in-delay-2">
+        <blockquote>
+          Mental health does not diminish with age — but support for it too often does. 
+          SEMHIT exists to close that gap, one community at a time.
+        </blockquote>
+        <cite>— SEMHIT Founding Charter, 2017</cite>
+      </div>
+    </div>
+
+    <div class="goals-grid">
+      <div class="goal-card fade-in">
+        <div class="goal-num">01</div>
+        <div class="goal-icon" aria-hidden="true">🧠</div>
+        <h4>Accessible Mental Healthcare</h4>
+        <p>Bringing free screening, counselling, and treatment to elders who would otherwise go without care — regardless of location or income.</p>
+      </div>
+      <div class="goal-card fade-in fade-in-delay-1">
+        <div class="goal-num">02</div>
+        <div class="goal-icon" aria-hidden="true">🤝</div>
+        <h4>Community Integration</h4>
+        <p>Combating social isolation through structured peer groups and intergenerational programmes that rebuild belonging.</p>
+      </div>
+      <div class="goal-card fade-in fade-in-delay-2">
+        <div class="goal-num">03</div>
+        <div class="goal-icon" aria-hidden="true">📚</div>
+        <h4>Caregiver Empowerment</h4>
+        <p>Training family members and health workers to provide informed, compassionate support to elders in their care.</p>
+      </div>
+      <div class="goal-card fade-in fade-in-delay-1">
+        <div class="goal-num">04</div>
+        <div class="goal-icon" aria-hidden="true">📊</div>
+        <h4>Evidence Generation</h4>
+        <p>Conducting rigorous research that informs national policy and continuously improves care models across Tanzania.</p>
+      </div>
+      <div class="goal-card fade-in fade-in-delay-2">
+        <div class="goal-num">05</div>
+        <div class="goal-icon" aria-hidden="true">🏛️</div>
+        <h4>Policy Advocacy</h4>
+        <p>Working directly with government bodies to make elderly mental health a funded, protected national health priority.</p>
+      </div>
+      <div class="goal-card fade-in fade-in-delay-3">
+        <div class="goal-num">06</div>
+        <div class="goal-icon" aria-hidden="true">🌱</div>
+        <h4>Sustainable Systems</h4>
+        <p>Building local capacity so communities can maintain and expand mental health support long after our direct involvement ends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMMES ===================== -->
+<section id="programmes">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-label" style="color:var(--gold)">Flagship Initiatives</span>
+      <h2 class="section-title light">Our Four Programmes</h2>
+      <div class="gold-divider" style="margin:1.2rem auto;"></div>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.97rem;max-width:560px;margin:0 auto;">
+        Each programme targets a distinct gap in care — together they form a complete, 
+        integrated system of support.
+      </p>
+    </div>
+
+    <div class="programmes-grid">
+
+      <!-- Programme 1 -->
+      <div class="programme-card fade-in">
+        <div class="programme-image-wrap">
+          <div class="programme-img-bg pc-1">
+            <div class="programme-img-icon" aria-hidden="true">🏥</div>
+          </div>
+          <div class="programme-img-overlay"></div>
+          <div class="programme-tag-wrap">
+            <span class="programme-tag">Clinical Care</span>
+          </div>
+        </div>
+        <div class="programme-content">
+          <div class="programme-num">Programme 01</div>
+          <h3 class="programme-title">Community Mental Health Clinics</h3>
+          <p class="programme-desc">
+            Mobile and fixed-site clinics providing free mental health assessments, counselling, 
+            and medication management for depression, anxiety, and dementia. Staffed by trained 
+            clinicians who understand the cultural context of Tanzanian elders.
+          </p>
+          <div class="programme-stats">
+            <div class="pstat">
+              <div class="pstat-num">32</div>
+              <div class="pstat-label">Active Clinics</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num">8,400+</div>
+              <div class="pstat-label">Patients Served</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programme 2 -->
+      <div class="programme-card fade-in fade-in-delay-1">
+        <div class="programme-image-wrap">
+          <div class="programme-img-bg pc-2">
+            <div class="programme-img-icon" aria-hidden="true">👥</div>
+          </div>
+          <div class="programme-img-overlay"></div>
+          <div class="programme-tag-wrap">
+            <span class="programme-tag">Social Support</span>
+          </div>
+        </div>
+        <div class="programme-content">
+          <div class="programme-num">Programme 02</div>
+          <h3 class="programme-title">Elder Circles Programme</h3>
+          <p class="programme-desc">
+            Weekly facilitated peer groups that bring elders together for conversation, activities, 
+            and mutual support. Proven to reduce loneliness and depression while building 
+            lasting community bonds across all 18 regions we operate in.
+          </p>
+          <div class="programme-stats">
+            <div class="pstat">
+              <div class="pstat-num">156</div>
+              <div class="pstat-label">Active Circles</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num">68%</div>
+              <div class="pstat-label">Loneliness Reduction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programme 3 -->
+      <div class="programme-card fade-in fade-in-delay-2">
+        <div class="programme-image-wrap">
+          <div class="programme-img-bg pc-3">
+            <div class="programme-img-icon" aria-hidden="true">🏠</div>
+          </div>
+          <div class="programme-img-overlay"></div>
+          <div class="programme-tag-wrap">
+            <span class="programme-tag">Home-Based Care</span>
+          </div>
+        </div>
+        <div class="programme-content">
+          <div class="programme-num">Programme 03</div>
+          <h3 class="programme-title">Community Health Worker Network</h3>
+          <p class="programme-desc">
+            Trained community health workers who visit homebound elders, providing basic mental 
+            health support, monitoring, and connection to clinical services when needed. 
+            This programme ensures no elder is left behind due to mobility or distance.
+          </p>
+          <div class="programme-stats">
+            <div class="pstat">
+              <div class="pstat-num">240+</div>
+              <div class="pstat-label">CHWs Trained</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num">3,200+</div>
+              <div class="pstat-label">Home Visits</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programme 4 -->
+      <div class="programme-card fade-in fade-in-delay-3">
+        <div class="programme-image-wrap">
+          <div class="programme-img-bg pc-4">
+            <div class="programme-img-icon" aria-hidden="true">🎓</div>
+          </div>
+          <div class="programme-img-overlay"></div>
+          <div class="programme-tag-wrap">
+            <span class="programme-tag">Capacity Building</span>
+          </div>
+        </div>
+        <div class="programme-content">
+          <div class="programme-num">Programme 04</div>
+          <h3 class="programme-title">Caregiver Training & Support</h3>
+          <p class="programme-desc">
+            Comprehensive training for family caregivers and professional staff on elderly mental 
+            health, dementia care, and self-care strategies. Includes ongoing support groups 
+            and access to SEMHIT's resource library and helpline.
+          </p>
+          <div class="programme-stats">
+            <div class="pstat">
+              <div class="pstat-num">1,800+</div>
+              <div class="pstat-label">Caregivers Trained</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num">92%</div>
+              <div class="pstat-label">Satisfaction Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section id="process">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-label">Our Approach</span>
+      <h2 class="section-title">How a Community Gets Support</h2>
+      <div class="gold-divider" style="margin:1.2rem auto;"></div>
+      <p style="color:var(--text-mid);font-size:0.97rem;max-width:540px;margin:0 auto;">
+        From first contact to long-term care — every elder who reaches us goes through 
+        a proven four-step journey.
+      </p>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step fade-in">
+        <div class="step-dot">01</div>
+        <span class="step-icon" aria-hidden="true">🔍</span>
+        <div class="step-title">Community Screening</div>
+        <p class="step-desc">CHWs and mobile clinic teams conduct free mental health screenings in communities, identifying elders who need support.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-1">
+        <div class="step-dot">02</div>
+        <span class="step-icon" aria-hidden="true">📋</span>
+        <div class="step-title">Care Planning</div>
+        <p class="step-desc">Each elder receives a personalised care plan — clinical, social, or both — based on their specific needs and circumstances.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-2">
+        <div class="step-dot">03</div>
+        <span class="step-icon" aria-hidden="true">💛</span>
+        <div class="step-title">Programme Enrolment</div>
+        <p class="step-desc">Elders are enrolled in the right combination of our four programmes — clinics, circles, home visits, and caregiver training.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-3">
+        <div class="step-dot">04</div>
+        <span class="step-icon" aria-hidden="true">📈</span>
+        <div class="step-title">Monitoring & Follow-up</div>
+        <p class="step-desc">Ongoing monitoring tracks progress. Data feeds back into our research, improving care for every elder who follows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IMPACT NUMBERS ===================== -->
+<section id="impact">
+  <div class="container">
+    <div style="text-align:center;" class="fade-in">
+      <span class="section-label" style="color:var(--gold)">Measured Outcomes</span>
+      <h2 class="section-title light">Impact by the Numbers</h2>
+      <div class="gold-divider" style="margin:1.2rem auto;"></div>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-cell fade-in">
+        <div class="impact-num" data-target="12000">0</div>
+        <div class="impact-label">Elderly individuals supported<br/>across all programmes</div>
+      </div>
+      <div class="impact-cell fade-in fade-in-delay-1">
+        <div class="impact-num" data-target="74" data-suffix="%">0%</div>
+        <div class="impact-label">Reduction in untreated<br/>depression cases</div>
+      </div>
+      <div class="impact-cell fade-in fade-in-delay-2">
+        <div class="impact-num" data-target="97" data-suffix="%">0%</div>
+        <div class="impact-label">Participants report improved<br/>mental wellbeing</div>
+      </div>
+      <div class="impact-cell fade-in fade-in-delay-3">
+        <div class="impact-num" data-target="18">0</div>
+        <div class="impact-label">Regions across Tanzania<br/>currently reached</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA STRIP ===================== -->
+<div class="cta-strip">
+  <div class="container">
+    <div class="cta-strip-inner">
+      <div class="cta-strip-text fade-in">
+        <h3>Help Us Reach More Elders</h3>
+        <p>Every dollar funds a clinic visit, a circle session, or a caregiver trained.</p>
+      </div>
+      <div class="cta-strip-actions fade-in fade-in-delay-1">
+        <a href="donate.html" class="btn btn-gold">❤ Donate Now</a>
+        <a href="contacts.html" class="btn" style="background:transparent;color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.2);">Partner With Us</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer aria-label="Site footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div class="nav-logo-img">
+            <span class="logo-placeholder">S</span>
+          </div>
+          <div class="nav-logo-text">SEMHIT<span>Tanzania</span></div>
+        </div>
+        <p>Support of Elderly Mental Health in Tanzania — delivering evidence-based care, advancing research, and advocating for the dignity of every elder.</p>
+        <div class="social-links" aria-label="Social media">
+          <a href="#" class="social-link" aria-label="Facebook">f</a>
+          <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="about.html">About SEMHIT</a></li>
+          <li><a href="mission.html">What We Do</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Annual Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Corporate Partners</a></li>
+          <li><a href="#">Fundraise for Us</a></li>
+          <li><a href="#">Leave a Legacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="research.html">Publications</a></li>
+          <li><a href="#">Press Room</a></li>
+          <li><a href="#">Media Kit</a></li>
+          <li><a href="contacts.html">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SEMHIT — Support of Elderly Mental Health in Tanzania. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Charity Registration</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  /* Nav scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Mobile menu */
+  const hamburger = document.getElementById('hamburger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileClose = document.getElementById('mobile-close');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  });
+  mobileClose.addEventListener('click', closeMenu);
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  /* Fade-in observer */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  /* Animated counters */
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString() + (suffix || '');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || (target === 12000 ? '+' : '');
+        animateCounter(el, target, suffix);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+</script>
+
+</body>
+</html>

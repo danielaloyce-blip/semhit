@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About SEMHIT — Our Mission & Vision</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <style>
+    /* ===================== RESET & VARIABLES ===================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --midnight: #07101F;
+      --navy: #0D1E35;
+      --navy-mid: #162840;
+      --navy-light: #1E3552;
+      --gold: #C9982A;
+      --gold-light: #E3B84A;
+      --gold-pale: #F5E6C0;
+      --gold-dim: rgba(201, 152, 42, 0.15);
+      --cream: #FAF6EE;
+      --white: #FFFFFF;
+      --text-dark: #0D1E35;
+      --text-mid: #3D5068;
+      --text-muted: #7A90A8;
+      --border-light: rgba(201, 152, 42, 0.2);
+      --border-subtle: rgba(13, 30, 53, 0.08);
+      --radius: 4px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --section-padding: 7rem;
+      --container-max: 1160px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; font-weight: 700; }
+
+    .container { max-width: var(--container-max); margin: 0 auto; padding: 0 2rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--midnight);
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201, 152, 42, 0.4); }
+
+    /* ===================== NAVIGATION ===================== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.1rem 0;
+      background: rgba(7, 16, 31, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(201, 152, 42, 0.2);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      background: var(--navy-mid);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-img .logo-placeholder {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a.active { color: var(--gold); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--midnight);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--white);
+      text-decoration: none;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      background: none; border: none; color: var(--white);
+      font-size: 2rem; cursor: pointer;
+    }
+
+    /* ===================== PAGE HEADER ===================== */
+    .page-header {
+      background: var(--navy);
+      padding: 10rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .page-title {
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .page-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 600px;
+    }
+
+    .breadcrumb {
+      display: flex; gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ===================== ABOUT CONTENT ===================== */
+    section { padding: var(--section-padding) 0; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .gold-divider {
+      width: 48px; height: 3px;
+      background: var(--gold);
+      margin: 1.2rem 0;
+    }
+
+    .about-content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 4rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .mission-box {
+      background: var(--white);
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin: 2rem 0;
+    }
+
+    .mission-box h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+
+    .values-list {
+      list-style: none;
+    }
+    .values-list li {
+      display: flex; gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .values-list li:last-child { border-bottom: none; }
+    .value-icon {
+      width: 40px; height: 40px;
+      background: var(--gold-pale);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .value-content h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .value-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      padding: 2rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--navy);
+    }
+
+    .stat-item-sidebar {
+      display: flex; align-items: baseline; gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .stat-item-sidebar:last-child { border-bottom: none; }
+    .stat-num-sidebar {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label-sidebar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .team-list {
+      list-style: none;
+    }
+    .team-list li {
+      padding: 0.5rem 0;
+      color: var(--text-mid);
+    }
+    .team-list strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--midnight);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-brand p {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.75;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+    .social-links {
+      display: flex; gap: 0.6rem; margin-top: 1.5rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.8rem;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .social-link:hover { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+
+    .footer-col h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.7rem; }
+    .footer-col a {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.25);
+    }
+    .footer-bottom a { color: rgba(255, 255, 255, 0.35); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .about-content-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 4.5rem 0; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<header id="navbar">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-img">
+          <span class="logo-placeholder">S</span>
+        </div>
+        <div class="nav-logo-text">
+          SEMHIT
+          <span>Tanzania</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="mission.html">What We Do</a></li>
+        <li><a href="gallery.html">Research</a></li>
+        <li><a href="contacts.html">Contact</a></li>
+        <li><a href="donate.html" class="btn btn-gold">❤ Donate</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger-btn">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="mission.html">What We Do</a>
+  <a href="gallery.html">Research</a>
+  <a href="contacts.html">Contact</a>
+  <a href="donate.html" class="btn btn-gold">❤ Donate</a>
+</div>
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>About Us</span>
+    </div>
+    <h1 class="page-title">About SEMHIT</h1>
+    <p class="page-subtitle">Support of Elderly Mental Health in Tanzania — restoring dignity through evidence-based care.</p>
+  </div>
+</section>
+
+<!-- About Content -->
+<section>
+  <div class="container">
+    <div class="about-content-grid">
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Founded to fill a critical gap</h2>
+        <div class="gold-divider"></div>
+        
+        <p>In 2018, a coalition of Tanzanian psychiatrists, gerontologists, and community advocates recognized a silent crisis: Tanzania's rapidly aging population had virtually no access to structured mental health support. Elderly individuals suffering from depression, anxiety, and dementia were invisible to the healthcare system, left to suffer in silence and isolation.</p>
+        
+        <p>SEMHIT — Support of Elderly Mental Health in Tanzania — was established to change that reality. What began as a pilot programme in three wards of Dar es Salaam has grown into Tanzania's leading NGO dedicated exclusively to the mental wellbeing of elders.</p>
+        
+        <p>Our approach is grounded in three principles: <strong>evidence-based intervention, cultural sensitivity, and community ownership</strong>. We don't impose external solutions; we work alongside communities to build sustainable mental health ecosystems that respect Tanzanian traditions while delivering world-class care.</p>
+
+        <div class="mission-box">
+          <h3>🎯 Our Mission</h3>
+          <p>To improve the mental health and preserve the dignity of Tanzania's elderly population through accessible, evidence-based, and community-centered mental health programmes.</p>
+        </div>
+
+        <div class="mission-box">
+          <h3>🔭 Our Vision</h3>
+          <p>A Tanzania where every elder lives with dignity, purpose, and connection — free from the burden of untreated mental illness and supported by communities that value their wisdom and worth.</p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <h4>Our Core Values</h4>
+          <ul class="values-list">
+            <li>
+              <div class="value-icon">🤝</div>
+              <div class="value-content">
+                <h4>Dignity First</h4>
+                <p>Every elder deserves respect and compassionate care.</p>
+              </div>
+            </li>
+            <li>
+              <div class="value-icon">📊</div>
+              <div class="value-content">
+                <h4>Evidence-Based</h4>
+                <p>All programmes are guided by rigorous research and data.</p>
+              </div>
+            </li>
+            <li>
+              <div class="value-icon">🌍</div>
+              <div class="value-content">
+                <h4>Community-Led</h4>
+                <p>Sustainable change comes from within communities.</p>
+              </div>
+            </li>
+            <li>
+              <div class="value-icon">⚖️</div>
+              <div class="value-content">
+                <h4>Equity & Access</h4>
+                <p>Mental healthcare is a right, not a privilege.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>Our Impact</h4>
+          <div class="stat-item-sidebar">
+            <span class="stat-num-sidebar">12,000+</span>
+            <span class="stat-label-sidebar">Elders supported</span>
+          </div>
+          <div class="stat-item-sidebar">
+            <span class="stat-num-sidebar">18</span>
+            <span class="stat-label-sidebar">Regions reached</span>
+          </div>
+          <div class="stat-item-sidebar">
+            <span class="stat-num-sidebar">97%</span>
+            <span class="stat-label-sidebar">Reported improvement</span>
+          </div>
+          <div class="stat-item-sidebar">
+            <span class="stat-num-sidebar">240+</span>
+            <span class="stat-label-sidebar">Community health workers trained</span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>Leadership Team</h4>
+          <ul class="team-list">
+            <li><strong>Dr. Amina Mwinyi</strong> — Executive Director</li>
+            <li><strong>Prof. Joseph Lyimo</strong> — Research Director</li>
+            <li><strong>Grace Shayo</strong> — Programmes Director</li>
+            <li><strong>Dr. Hamisi Juma</strong> — Clinical Lead</li>
+            <li><strong>Fatma Hassan</strong> — Community Engagement</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="pointer-events:none">
+          <div class="nav-logo-img">
+            <span class="logo-placeholder">S</span>
+          </div>
+          <div class="nav-logo-text">
+            SEMHIT
+            <span>Tanzania</span>
+          </div>
+        </div>
+        <p>Support of Elderly Mental Health in Tanzania — delivering evidence-based care, advancing research, and advocating for the dignity of every elder.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Organisation</h4>
+        <ul>
+          <li><a href="about.html">About SEMHIT</a></li>
+          <li><a href="mission.html">What We Do</a></li>
+          <li><a href="gallery.html">Research</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Annual Reports</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="#">Volunteer</a></li>
+          <li><a href="#">Corporate Partners</a></li>
+          <li><a href="#">Fundraise for Us</a></li>
+          <li><a href="#">Leave a Legacy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Press Room</a></li>
+          <li><a href="#">Media Kit</a></li>
+          <li><a href="contacts.html">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 SEMHIT — Support of Elderly Mental Health in Tanzania. All rights reserved.</span>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Charity Registration</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileClose = document.getElementById('mobile-close');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  mobileClose.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+</script>
+
+</body>
+</html>
